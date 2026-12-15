@@ -18,26 +18,31 @@ form.addEventListener("submit", async (e) => {
   const reporterPhone = document.getElementById("reporterPhone").value.trim();
   const imageUrl = document.getElementById("imageUrl").value.trim();
 
-  if (!itemName || !description || !reporterName || !reporterPhone) {
+  // NEW
+  const status = document.getElementById("status").value;
+
+  if (!itemName || !description || !reporterName || !reporterPhone || !status) {
     alert("Please fill in all required fields");
     return;
   }
 
   try {
-    await addDoc(collection(db, "lost"), {
-      name: itemName,
-      desc: description,
-      img: imageUrl || "",
-      reporterName: reporterName,
-      reporterPhone: reporterPhone,
-      status: "lost",
-      admin_name: adminInfo.admin_name,
-      admin_number: adminInfo.admin_number,
-      timestamp: new Date()
-    });
+await addDoc(collection(db, "lost"), {
+    name: itemName,
+    desc: description,
+    img: imageUrl || "",
+    reporterName: reporterName,
+    reporterPhone: reporterPhone,
+    status: status,
+    returned: false,
+    admin_name: adminInfo.admin_name,
+    admin_number: adminInfo.admin_number,
+    timestamp: new Date()
+});
+    alert(status + " item reported successfully!");
 
-    alert("Item reported successfully!");
-    window.location.href = "lost.html"; // Redirect back to lost & found page
+    window.location.href = "lost.html";
+
   } catch (error) {
     console.error("Error reporting item:", error);
     alert("Error reporting item. Try again.");

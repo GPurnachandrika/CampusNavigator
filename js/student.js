@@ -25,3 +25,23 @@ document.getElementById("mapBtn").onclick = () => {
 document.getElementById("lostBtn").onclick = () => {
   window.location.href = "lost.html";
 };
+const logoutBtn = document.getElementById("logoutBtn");
+
+if (logoutBtn) {
+
+    logoutBtn.addEventListener("click", () => {
+
+        const confirmLogout =
+            confirm("Are you sure you want to logout?");
+
+        if (!confirmLogout) {
+            return;
+        }
+
+        // Remove saved login information
+        localStorage.removeItem("userEmail");
+
+        // Go back to login page
+        window.location.href = "login.html";
+    });
+}

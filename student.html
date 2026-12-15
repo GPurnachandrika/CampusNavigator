@@ -1,20 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-  <title>Student Dashboard</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
 <header>
-  <h1>🎓 Student Dashboard</h1>
+    <h1>🎓 Student Dashboard</h1>
+    <p>Welcome to Campus Navigator</p>
+
+    <button id="logoutBtn" class="logout-btn">
+        🚪 Logout
+    </button>
 </header>
 
-<div class="dashboard">
-  <button id="mapBtn">🗺️ Campus Map</button>
-  <button id="lostBtn">🔍 Lost & Found</button>
+
+<div class="card welcome-card">
+
+    <h2>👋 Welcome, Student!</h2>
+
+    <p>
+        Explore your campus, report lost items,
+        and connect with other students.
+    </p>
+
 </div>
 
+
+<div class="dashboard">
+
+    <!-- Campus Map -->
+    <button id="mapBtn">
+        🗺️
+        <br>
+        Campus Map
+    </button>
+
+
+    <!-- Lost & Found -->
+    <button id="lostBtn">
+        🔍
+        <br>
+        Lost & Found
+    </button>
+
+
+    <!-- Collaboration -->
+    <button id="collaborationBtn">
+        🤝
+        <br>
+        Campus Collaboration
+    </button>
+
+</div>
+
+
 <script type="module" src="js/student.js"></script>
+
+<script>
+
+    document
+        .getElementById("collaborationBtn")
+        .addEventListener("click", () => {
+
+            window.location.href =
+                "collaboration.html";
+
+        });
+
+</script>
+
 </body>
+
 </html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Team</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <button class="back-btn"
+        onclick="window.location.href='collaboration.html'">
+        ← Back
+    </button>
+
+    <h1>➕ Create Team</h1>
+</header>
+
+<div class="card">
+
+    <h2>🏆 Create a New Team</h2>
+
+    <form id="teamForm">
+
+        <label>Team Name</label>
+
+        <input
+            type="text"
+            id="teamName"
+            placeholder="Example: AI Innovators"
+            required
+        >
+
+        <label>Hackathon / Project Name</label>
+
+        <input
+            type="text"
+            id="projectName"
+            placeholder="Example: TechSprint GDGoC"
+            required
+        >
+
+        <label>Required Skills</label>
+
+        <input
+            type="text"
+            id="requiredSkills"
+            placeholder="Example: Python, AI/ML, Web Development"
+            required
+        >
+
+        <label>Maximum Team Members</label>
+
+        <input
+            type="number"
+            id="maxMembers"
+            min="2"
+            max="10"
+            placeholder="Example: 4"
+            required
+        >
+
+        <label>Team Description</label>
+
+        <textarea
+            id="description"
+            placeholder="Describe your project and what kind of teammates you need..."
+            rows="5"
+            required
+        ></textarea>
+
+        <button type="submit">
+            🚀 Create Team
+        </button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<script type="module" src="js/create-team.js"></script>
+
+</body>
+</html>

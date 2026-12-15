@@ -1,38 +1,61 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Lost & Found</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header style="display:flex; align-items:center; justify-content:space-between;">
-  <button class="back-btn" onclick="window.location.href='student.html'">← Back</button>
-  <h1>🔍 Lost & Found</h1>
-  <div style="width:60px;"></div>
+    <button class="back-btn" onclick="window.location.href='student.html'">← Back</button>
+    <h1>🔍 Lost & Found</h1>
+    <div style="width:60px;"></div>
 </header>
 
-<!-- Admin Info Card -->
+<!-- Admin Contact -->
 <div class="card" id="adminCard">
-  <h3>🏫 Admin Contact</h3>
-  <p id="adminName"></p>
-  <p id="adminNumber"></p>
+    <h3>🏫 Admin Contact</h3>
+    <p id="adminName"></p>
+    <p id="adminNumber"></p>
 </div>
 
-<!-- Lost Items List -->
+<!-- Lost & Found List -->
 <div class="card">
-  <h3>📋 Reported Items</h3>
-  <ul id="lostItems"></ul>
+
+    <h3>📋 Reported Items</h3>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons">
+        <button id="allBtn">📋 All</button>
+        <button id="lostBtn">🔴 Lost</button>
+        <button id="foundBtn">🟢 Found</button>
+    </div>
+
+    <!-- Search -->
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="🔍 Search by item name..."
+    >
+
+    <!-- Items -->
+    <ul id="lostItems"></ul>
+
 </div>
 
-<!-- Report Item Button -->
-<div style="text-align:center; margin:20px;">
-  <button onclick="window.location.href='report.html'" style="padding:10px 20px; font-size:16px;">
-    ➕ Report Lost Item
-  </button>
+<!-- Report Button -->
+<div style="text-align:center; margin:25px;">
+    <button
+        onclick="window.location.href='report.html'"
+        style="padding:12px 25px; font-size:17px;"
+    >
+        ➕ Report Lost / Found Item
+    </button>
 </div>
 
 <script type="module" src="js/lost.js"></script>
+
 </body>
 </html>
-s

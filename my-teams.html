@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Teams</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+
+    <button class="back-btn"
+        onclick="window.location.href='collaboration.html'">
+        ← Back
+    </button>
+
+    <h1>📋 My Teams</h1>
+
+</header>
+
+<div class="card">
+
+    <h2>🏆 Available Teams</h2>
+
+    <div class="team-filters">
+
+    <input
+        type="text"
+        id="teamSearch"
+        placeholder="🔎 Search by team, project, or skill..."
+    >
+
+    <select id="teamStatus">
+        <option value="all">📋 All Teams</option>
+        <option value="open">🟢 Open Teams</option>
+        <option value="full">🔴 Full Teams</option>
+    </select>
+
+</div>
+
+<div id="teamsContainer">
+    <p>Loading teams...</p>
+</div>
+
+</div>
+
+<script type="module" src="js/my-teams.js"></script>
+
+</body>
+
+</html>

@@ -1,128 +1,304 @@
 * {
-  box-sizing: border-box;
-  font-family: "Segoe UI", sans-serif;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
 }
 
 body {
-  margin: 0;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  min-height: 100vh;
-  color: #1f2937;
+    margin: 0;
+    background: #0f1117;
+    min-height: 100vh;
+    color: #f1f5f9;
 }
 
 /* HEADER */
 header {
-  background: rgba(0, 0, 0, 0.25);
-  padding: 20px;
-  text-align: center;
-  color: white;
+    background: #181b25;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    border-bottom: 1px solid #2d3340;
 }
 
 /* CARD */
 .card {
-  background: white;
-  max-width: 900px;
-  margin: 30px auto;
-  padding: 25px;
-  border-radius: 16px;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    background: #181b25;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #2d3340;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 /* BUTTON */
 button {
-  background: linear-gradient(135deg, #4f46e5, #3b82f6);
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 16px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
 }
 
 button:hover {
-  opacity: 0.9;
+    background: #818cf8;
+    transform: translateY(-2px);
 }
 
 /* INPUT */
-input, select {
-  width: 100%;
-  padding: 12px;
-  margin: 12px 0;
-  border-radius: 10px;
-  border: 1px solid #d1d5db;
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: 1px solid #3b4252;
+    background: #11141b;
+    color: #f1f5f9;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #818cf8;
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
 }
 
 /* DASHBOARD */
 .dashboard {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(4, 220px);
+    justify-content: center;
+    gap: 25px;
+    margin: 50px auto;
+    padding: 20px;
+    max-width: 1000px;
 }
 
 .dashboard button {
-  width: 220px;
-  height: 120px;
-  font-size: 20px;
+    width: 220px;
+    height: 120px;
+    font-size: 20px;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+
+    .dashboard {
+        grid-template-columns: repeat(2, 220px);
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .dashboard button {
+        width: 90%;
+        max-width: 300px;
+    }
+
 }
 
 /* LOST ITEMS */
 ul {
-  list-style: none;
-  padding: 0;
+    list-style: none;
+    padding: 0;
 }
 
 li.card {
-  transition: 0.3s;
+    transition: 0.3s;
 }
 
 li.card:hover {
-  transform: translateY(-6px);
+    transform: translateY(-5px);
+    border-color: #6366f1;
 }
 
 /* STATUS */
 .status-lost {
-  color: #dc2626;
-  font-weight: bold;
+    display: inline-block;
+    background: #dc2626;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-top: 10px;
 }
 
 .status-found {
-  color: #16a34a;
-  font-weight: bold;
+    display: inline-block;
+    background: #16a34a;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* FILTER BUTTONS */
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.filter-buttons button {
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+/* ALL */
+#allBtn {
+    background: #6366f1;
+}
+
+/* LOST */
+#lostBtn {
+    background: #dc2626;
+}
+
+/* FOUND */
+#foundBtn {
+    background: #16a34a;
 }
 
 /* MODAL */
 .modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.7);
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
 }
 
 .modal img {
-  max-width: 80%;
-  margin: 5% auto;
-  display: block;
-  border-radius: 12px;
+    max-width: 80%;
+    margin: 5% auto;
+    display: block;
+    border-radius: 12px;
 }
 
+/* CLOSE MODAL */
 #closeModal {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  font-size: 36px;
-  color: white;
-  cursor: pointer;
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 36px;
+    color: white;
+    cursor: pointer;
 }
 
+/* BACK BUTTON */
 .back-btn {
-  background: rgba(255,255,255,0.15);
-  border: none;
-  color: white;
-  padding: 8px 14px;
-  border-radius: 8px;
-  cursor: pointer;
+    background: #292d39;
+    border: 1px solid #3b4252;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
 }
+
 .back-btn:hover {
-  background: rgba(255,255,255,0.25);
+    background: #3b4252;
+}
+.team-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.team-filters input,
+.team-filters select {
+    flex: 1;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+
+    .team-filters {
+        flex-direction: column;
+    }
+
+}
+.role-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: #272b38;
+    border: 1px solid #4b5563;
+    color: white;
+    font-weight: bold;
+}
+html,
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+.welcome-card {
+    text-align: center;
+    max-width: 700px;
+}
+
+.welcome-card h2 {
+    margin-top: 0;
+}
+
+.welcome-card p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 220px);
+    justify-content: center;
+    gap: 25px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.dashboard button {
+    width: 220px;
+    height: 130px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+@media (max-width: 750px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .dashboard button {
+        width: 90%;
+        max-width: 320px;
+    }
+}
+.logout-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
 }
